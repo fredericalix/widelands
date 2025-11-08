@@ -187,6 +187,10 @@ struct WLApplication {
 		return datadir_;
 	}
 
+	[[nodiscard]] const std::string& get_prometheus_export_path() const {
+		return prometheus_export_path_;
+	}
+
 	// Handle the given pressed key. Returns true when key was
 	// handled.
 	bool handle_key(bool down, const SDL_Keycode& keycode, int modifiers);
@@ -290,6 +294,9 @@ private:
 
 	/// Absolute path to the locale directory.
 	std::string localedir_;
+
+	/// Path to Prometheus export file (empty if disabled)
+	std::string prometheus_export_path_;
 
 	/// Prevent toggling fullscreen on and off from flickering
 	uint32_t last_resolution_change_{0U};

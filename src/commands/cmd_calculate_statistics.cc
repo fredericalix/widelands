@@ -22,11 +22,20 @@
 #include "io/filewrite.h"
 #include "logic/game.h"
 #include "logic/game_data_error.h"
+#include "logic/prometheus_exporter.h"
+#include "wlapplication.h"
 
 namespace Widelands {
 
 void CmdCalculateStatistics::execute(Game& game) {
 	game.sample_statistics();
+
+	// Export Prometheus metrics if enabled
+	const std::string& export_path = WLApplication::get().get_prometheus_export_path();
+	if (!export_path.empty()) {
+		PrometheusExporter::export_metrics(game, export_path);
+	}
+
 	game.enqueue_command(new CmdCalculateStatistics(game.get_gametime() + kStatisticsSampleTime));
 }
 

@@ -1882,6 +1882,11 @@ void WLApplication::handle_commandline_parameters() {
 		}
 	}
 
+	if (OptionalParameter val = get_commandline_option_value("prometheus-export");
+	    val.has_value()) {
+		prometheus_export_path_ = *val;
+	}
+
 	// Following is used for training of AI
 	set_config_bool("ai_training", check_commandline_flag("ai_training"));
 

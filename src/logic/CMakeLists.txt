@@ -89,6 +89,14 @@ wl_library(logic_filesystem_constants
     filesystem_constants.cc
 )
 
+wl_library(logic_prometheus_exporter
+  SRCS
+    prometheus_exporter.cc
+    prometheus_exporter.h
+  DEPENDS
+    base_log
+)
+
 wl_library(logic_addons
   SRCS
     addons.cc
