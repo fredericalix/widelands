@@ -133,6 +133,7 @@ wl_library(commands
     logic_game_controller
     logic_map
     logic_map_objects
+    logic_prometheus_exporter
     logic_widelands_geometry
     logic_widelands_geometry_io
     map_io

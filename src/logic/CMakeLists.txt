@@ -93,8 +93,10 @@ wl_library(logic_prometheus_exporter
   SRCS
     prometheus_exporter.cc
     prometheus_exporter.h
+  USES_SDL2
   DEPENDS
     base_log
+    logic
 )
 
 wl_library(logic_addons
