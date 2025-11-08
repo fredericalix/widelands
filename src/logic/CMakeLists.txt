@@ -95,7 +95,6 @@ wl_library(logic_prometheus_exporter
     prometheus_exporter.h
   USES_SDL2
   DEPENDS
-    base_log
     logic
 )
 
